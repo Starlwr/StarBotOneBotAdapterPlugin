@@ -1,0 +1,305 @@
+{
+  "title": "OneBot",
+  "description": "通过 OneBot 协议连接聊天机器人，接收和发送消息",
+  "configurationClass": "com.starlwr.bot.adapter.onebot.config.OneBotAdapterPluginProperties",
+  "basePath": [
+    "starbot",
+    "adapter",
+    "onebot"
+  ],
+  "conditions": {
+    "websocket-enabled": {
+      "scope": "parent",
+      "path": [
+        "websocket"
+      ],
+      "op": "=",
+      "value": true
+    },
+    "detect-enabled": {
+      "scope": "parent",
+      "path": [
+        "enable-detect"
+      ],
+      "op": "=",
+      "value": true
+    }
+  },
+  "groups": [
+    {
+      "id": "thread",
+      "title": "线程池",
+      "description": "调整 WebSocket 消息处理的线程池参数",
+      "path": [
+        "websocket-thread"
+      ],
+      "restartRequired": true,
+      "fields": [
+        {
+          "key": "core-pool-size",
+          "label": "核心线程数",
+          "description": "通常保留的工作线程数，任务较多时可适当增加",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1024,
+          "validators": [
+            {
+              "rule": "compare",
+              "scope": "parent",
+              "path": [
+                "max-pool-size"
+              ],
+              "op": "<=",
+              "message": "核心线程数不能超过最大线程数"
+            }
+          ]
+        },
+        {
+          "key": "max-pool-size",
+          "label": "最大线程数",
+          "description": "任务繁忙时最多创建的线程数，不能小于核心线程数",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        {
+          "key": "queue-capacity",
+          "label": "任务队列容量",
+          "description": "线程繁忙时最多排队等待的任务数，0 表示不排队，直接创建新线程",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        {
+          "key": "keep-alive-seconds",
+          "label": "非核心线程存活时间",
+          "description": "非核心空闲线程的存活时间",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600,
+          "ui": {
+            "unit": "秒"
+          }
+        }
+      ]
+    },
+    {
+      "id": "detect",
+      "title": "检测与告警",
+      "description": "定期检查 OneBot 服务可用性并发送邮件告警",
+      "path": [
+        "detect"
+      ],
+      "restartRequired": true,
+      "fields": [
+        {
+          "key": "enable-detect",
+          "label": "启用可用性检测",
+          "description": "定期检查 OneBot 服务是否可用，以便及时发现机器人连接异常",
+          "type": "boolean"
+        },
+        {
+          "key": "detect-interval",
+          "label": "检测周期",
+          "description": "每隔多少秒检查一次 OneBot 服务",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400,
+          "ui": {
+            "unit": "秒"
+          },
+          "visibleWhen": "detect-enabled",
+          "validateWhen": "detect-enabled"
+        },
+        {
+          "key": "alarm-mail-interval",
+          "label": "告警邮件发送间隔",
+          "description": "服务持续异常时，两次告警邮件之间至少间隔多少秒，用于防止短时间内发送大量告警邮件，发送告警邮件需要先在 Core 中启用邮件",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400,
+          "ui": {
+            "unit": "秒"
+          },
+          "visibleWhen": "detect-enabled",
+          "validateWhen": "detect-enabled"
+        }
+      ]
+    },
+    {
+      "id": "bots",
+      "title": "机器人",
+      "description": "配置 OneBot 机器人的接口前缀、连接方式和推送参数",
+      "restartRequired": true,
+      "fields": [
+        {
+          "key": "base-url",
+          "label": "接口前缀",
+          "description": "在该前缀下创建 HTTP 推送接口，注册至 StarBot 中，由 StarBot 发起调用",
+          "type": "string",
+          "nonBlank": true,
+          "validators": [
+            {
+              "rule": "pattern",
+              "value": "^/[A-Za-z0-9_~-]+$",
+              "message": "接口前缀需要以 / 开头，且只能包含一段字母、数字、- 或 _"
+            },
+            {
+              "rule": "maxLength",
+              "value": 64,
+              "message": "接口前缀不能超过 64 个字符"
+            }
+          ]
+        },
+        {
+          "key": "senders",
+          "label": "机器人列表",
+          "description": "每一项填写一个 OneBot 机器人及其连接信息",
+          "type": "array",
+          "ui": {
+            "itemTitlePath": [
+              "name"
+            ]
+          },
+          "items": {
+            "type": "object",
+            "fields": [
+              {
+                "key": "name",
+                "label": "名称",
+                "description": "机器人注册到 StarBot 中的推送平台名称，推送数据源中的推送平台名称应该与此保持一致",
+                "type": "string",
+                "required": true,
+                "nonBlank": true
+              },
+              {
+                "key": "api",
+                "label": "推送接口路径",
+                "description": "机器人创建 HTTP 推送接口的路径，会拼接在接口前缀后\n例如接口前缀为 /onebot，推送接口路径为 /qq，则本插件会开放一个 http://host:port/onebot/qq 的 HTTP 接口，并注册至 StarBot 中供推送使用，还可同时供外部其他服务调用",
+                "type": "string",
+                "required": true,
+                "nonBlank": true,
+                "validators": [
+                  {
+                    "rule": "pattern",
+                    "value": "^/[A-Za-z0-9_~-]+$",
+                    "message": "接口前缀需要以 / 开头，且只能包含一段字母、数字、- 或 _"
+                  },
+                  {
+                    "rule": "maxLength",
+                    "value": 64,
+                    "message": "接口前缀不能超过 64 个字符"
+                  }
+                ]
+              },
+              {
+                "key": "token",
+                "label": "推送接口 Token",
+                "description": "保护 HTTP 推送接口的访问密钥，调用推送接口时需提供相同密钥，用于防止外部未经授权的访问导致发送任意消息",
+                "type": "string",
+                "required": true,
+                "nonBlank": true,
+                "ui": {
+                  "widget": "password"
+                }
+              },
+              {
+                "key": "websocket",
+                "label": "启用 WebSocket",
+                "description": "通过 WebSocket 接收 OneBot 事件",
+                "type": "boolean"
+              },
+              {
+                "key": "one-bot-address",
+                "label": "OneBot 地址",
+                "description": "OneBot 服务所在的 IP 地址或域名，例如 127.0.0.1，无需填写 http://、ws:// 或端口",
+                "type": "string",
+                "required": true,
+                "nonBlank": true,
+                "format": "listen-address"
+              },
+              {
+                "key": "one-bot-http-port",
+                "label": "HTTP 端口",
+                "description": "OneBot HTTP API 的监听端口，与 OneBot 端配置保持一致",
+                "type": "integer",
+                "validators": [
+                  {
+                    "rule": "port",
+                    "message": "HTTP 端口需要是 1 ~ 65535 之间的整数"
+                  }
+                ]
+              },
+              {
+                "key": "one-bot-websocket-port",
+                "label": "WebSocket 端口",
+                "description": "OneBot WebSocket 服务的监听端口，与 OneBot 端配置保持一致",
+                "type": "integer",
+                "validators": [
+                  {
+                    "rule": "port",
+                    "message": "WebSocket 端口需要是 1 ~ 65535 之间的整数"
+                  }
+                ],
+                "visibleWhen": "websocket-enabled",
+                "validateWhen": "websocket-enabled"
+              },
+              {
+                "key": "one-bot-http-token",
+                "label": "HTTP Token",
+                "description": "调用 OneBot HTTP API 所需的 Token，与 OneBot 端配置保持一致",
+                "type": "string",
+                "nullable": true,
+                "emptyAsNull": true,
+                "ui": {
+                  "widget": "password"
+                }
+              },
+              {
+                "key": "one-bot-websocket-token",
+                "label": "WebSocket Token",
+                "description": "连接 OneBot WebSocket 所需的 Token，与 OneBot 端配置保持一致",
+                "type": "string",
+                "nullable": true,
+                "emptyAsNull": true,
+                "ui": {
+                  "widget": "password"
+                },
+                "visibleWhen": "websocket-enabled",
+                "validateWhen": "websocket-enabled"
+              },
+              {
+                "key": "delay",
+                "label": "消息发送间隔",
+                "description": "相邻两条消息之间等待的毫秒数，0 表示不额外等待",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3600000,
+                "ui": {
+                  "unit": "毫秒"
+                }
+              },
+              {
+                "key": "debug-log-max-length",
+                "label": "调试日志最大长度",
+                "description": "请求调试日志最多显示的字符数，0 表示不截断",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              }
+            ]
+          },
+          "validators": [
+            {
+              "rule": "uniqueItemField",
+              "path": [
+                "api"
+              ],
+              "message": "推送接口路径不能重复"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

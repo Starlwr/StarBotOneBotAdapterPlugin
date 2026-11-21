@@ -1,10 +1,9 @@
 package com.starlwr.bot.adapter.onebot.config;
 
+import com.starlwr.bot.core.config.StarBotConfiguration;
 import com.starlwr.bot.core.plugin.StarBotComponent;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,10 +13,15 @@ import java.util.List;
  */
 @Getter
 @Setter
-@Configuration
 @StarBotComponent
-@ConfigurationProperties(prefix = "starbot.adapter.onebot")
+@StarBotConfiguration(prefix = "starbot.adapter.onebot")
 public class OneBotAdapterPluginProperties {
+    @Getter
+    private WebsocketThread websocketThread = new WebsocketThread();
+
+    @Getter
+    private Detect detect = new Detect();
+
     /**
      * OneBot 推送接口统一前缀
      */
@@ -29,12 +33,6 @@ public class OneBotAdapterPluginProperties {
      */
     @Getter
     private List<OneBotSender> senders = new ArrayList<>();
-
-    @Getter
-    private WebsocketThread websocketThread = new WebsocketThread();
-
-    @Getter
-    private Detect detect = new Detect();
 
     /**
      * 线程相关
