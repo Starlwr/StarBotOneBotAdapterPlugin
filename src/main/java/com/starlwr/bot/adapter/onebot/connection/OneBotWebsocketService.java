@@ -125,7 +125,6 @@ public class OneBotWebsocketService {
                         Thread.sleep(retryInterval * 1000L);
                     } catch (InterruptedException ex) {
                         Thread.currentThread().interrupt();
-                        log.error("连接 {} 的 OneBot Websocket 中断", sender.getName(), ex);
                         return;
                     }
                 }
@@ -249,7 +248,6 @@ public class OneBotWebsocketService {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    log.error("重新连接 {} 的 Websocket 时中断", sender.getName(), e);
                     return;
                 }
                 service.connect(sender);
@@ -277,7 +275,6 @@ public class OneBotWebsocketService {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
-                    log.error("重新连接 {} 的 Websocket 时中断", sender.getName(), e);
                     return;
                 }
                 service.connect(sender);
