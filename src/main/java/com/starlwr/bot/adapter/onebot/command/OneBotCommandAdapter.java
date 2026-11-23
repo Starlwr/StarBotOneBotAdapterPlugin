@@ -12,6 +12,7 @@ import com.starlwr.bot.core.message.StarBotMessageSender;
 import com.starlwr.bot.core.plugin.StarBotComponent;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.Instant;
@@ -129,7 +130,11 @@ public class OneBotCommandAdapter {
                             JSONObject author = original == null ? null : original.getJSONObject("sender");
                             replyToBot = author != null && Objects.equals(botId, author.getString("user_id"));
                         } catch (Exception e) {
-                            log.error("查询 {} 回复的源消息 {} 异常", sender.getName(), id, e);
+                            if (Strings.CS.contains(e.getMessage(), "消息不存在或已被撤回")) {
+                                log.warn("查询 {} 回复的源消息 {} 失败, 源消息不存在或已被撤回", sender.getName(), id);
+                            } else {
+                                log.error("查询 {} 回复的源消息 {} 异常", sender.getName(), id, e);
+                            }
                         }
                     }
                 }
