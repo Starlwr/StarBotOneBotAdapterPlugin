@@ -10,15 +10,15 @@ import java.util.concurrent.RejectedExecutionHandler;
 import java.util.concurrent.ThreadPoolExecutor;
 
 /**
- * StarBotOneBotAdapterPlugin 线程池配置类
+ * StarBotOneBotAdapter 线程池配置类
  */
 @Slf4j
 @StarBotComponent
 public class OneBotThreadPoolConfig {
-    private final OneBotAdapterPluginProperties properties;
+    private final OneBotAdapterProperties properties;
 
     @Autowired
-    public OneBotThreadPoolConfig(OneBotAdapterPluginProperties properties) {
+    public OneBotThreadPoolConfig(OneBotAdapterProperties properties) {
         this.properties = properties;
     }
 

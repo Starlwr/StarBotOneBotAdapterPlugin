@@ -3,7 +3,7 @@ package com.starlwr.bot.adapter.onebot.connection;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.starlwr.bot.adapter.onebot.command.OneBotCommandAdapter;
-import com.starlwr.bot.adapter.onebot.config.OneBotAdapterPluginProperties;
+import com.starlwr.bot.adapter.onebot.config.OneBotAdapterProperties;
 import com.starlwr.bot.adapter.onebot.config.OneBotSender;
 import com.starlwr.bot.core.plugin.StarBotComponent;
 import jakarta.websocket.ContainerProvider;
@@ -32,14 +32,14 @@ import java.util.concurrent.*;
 public class OneBotWebsocketService {
     private final ThreadPoolTaskExecutor executor;
 
-    private final OneBotAdapterPluginProperties properties;
+    private final OneBotAdapterProperties properties;
 
     private final OneBotCommandAdapter commandAdapter;
 
     private volatile boolean running = true;
 
     @Autowired
-    public OneBotWebsocketService(@Qualifier("oneBotThreadPool") ThreadPoolTaskExecutor executor, OneBotAdapterPluginProperties properties, OneBotCommandAdapter commandAdapter) {
+    public OneBotWebsocketService(@Qualifier("oneBotThreadPool") ThreadPoolTaskExecutor executor, OneBotAdapterProperties properties, OneBotCommandAdapter commandAdapter) {
         this.executor = executor;
         this.properties = properties;
         this.commandAdapter = commandAdapter;

@@ -13,8 +13,8 @@
     <groupId>com.starlwr</groupId>
     <artifactId>starbot-onebot-adapter</artifactId>
     <version>1.0.0.0</version>
-    <name>StarBotOneBotAdapterPlugin</name>
-    <description>OneBot Adapter Plugin For StarBot</description>
+    <name>StarBotOneBotAdapter</name>
+    <description>OneBot Adapter For StarBot</description>
     <url>https://bot.starlwr.com</url>
 
     <developers>

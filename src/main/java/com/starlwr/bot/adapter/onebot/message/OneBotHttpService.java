@@ -4,7 +4,7 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import com.starlwr.bot.adapter.onebot.api.OneBotApiException;
 import com.starlwr.bot.adapter.onebot.api.OneBotHttpAdapter;
-import com.starlwr.bot.adapter.onebot.config.OneBotAdapterPluginProperties;
+import com.starlwr.bot.adapter.onebot.config.OneBotAdapterProperties;
 import com.starlwr.bot.adapter.onebot.config.OneBotSender;
 import com.starlwr.bot.core.mail.StarBotMailService;
 import com.starlwr.bot.core.message.PushTargetType;
@@ -38,7 +38,7 @@ public class OneBotHttpService {
 
     private final ThreadPoolTaskExecutor executor;
 
-    private final OneBotAdapterPluginProperties properties;
+    private final OneBotAdapterProperties properties;
 
     private final StarBotMailService mailService;
 
@@ -49,7 +49,7 @@ public class OneBotHttpService {
     private final Map<String, OneBotSender> senders = new HashMap<>();
 
     @Autowired
-    public OneBotHttpService(TaskScheduler taskScheduler, @Qualifier("oneBotThreadPool") ThreadPoolTaskExecutor executor, OneBotAdapterPluginProperties properties, StarBotMailService mailService, OneBotHttpAdapter http, OneBotMessageConverter converter) {
+    public OneBotHttpService(TaskScheduler taskScheduler, @Qualifier("oneBotThreadPool") ThreadPoolTaskExecutor executor, OneBotAdapterProperties properties, StarBotMailService mailService, OneBotHttpAdapter http, OneBotMessageConverter converter) {
         this.taskScheduler = taskScheduler;
         this.executor = executor;
         this.properties = properties;

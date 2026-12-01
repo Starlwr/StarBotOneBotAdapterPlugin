@@ -3,7 +3,7 @@ package com.starlwr.bot.adapter.onebot.message;
 import com.alibaba.fastjson2.JSONObject;
 import com.nulabinc.zxcvbn.Strength;
 import com.nulabinc.zxcvbn.Zxcvbn;
-import com.starlwr.bot.adapter.onebot.config.OneBotAdapterPluginProperties;
+import com.starlwr.bot.adapter.onebot.config.OneBotAdapterProperties;
 import com.starlwr.bot.adapter.onebot.config.OneBotSender;
 import com.starlwr.bot.core.message.Sender;
 import com.starlwr.bot.core.message.StarBotSenderService;
@@ -41,7 +41,7 @@ public class OneBotController {
 
     private final RequestMappingHandlerMapping mapping;
 
-    private final OneBotAdapterPluginProperties properties;
+    private final OneBotAdapterProperties properties;
 
     private final StarBotSenderService senderService;
 
@@ -50,7 +50,7 @@ public class OneBotController {
     private final Zxcvbn ZXCVBN = new Zxcvbn();
 
     @Autowired
-    public OneBotController(WebServerApplicationContext webContext, RequestMappingHandlerMapping mapping, OneBotAdapterPluginProperties properties, StarBotSenderService senderService, OneBotHttpService httpService) {
+    public OneBotController(WebServerApplicationContext webContext, RequestMappingHandlerMapping mapping, OneBotAdapterProperties properties, StarBotSenderService senderService, OneBotHttpService httpService) {
         this.webContext = webContext;
         this.mapping = mapping;
         this.properties = properties;

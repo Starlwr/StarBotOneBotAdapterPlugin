@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * StarBotOneBotAdapterPlugin 配置类
+ * StarBotOneBotAdapter 配置类
  */
 @Getter
 @Setter
 @StarBotComponent
 @StarBotConfiguration(prefix = "starbot.adapter.onebot")
-public class OneBotAdapterPluginProperties {
+public class OneBotAdapterProperties {
     @Getter
     private WebsocketThread websocketThread = new WebsocketThread();
 
