@@ -48,10 +48,10 @@ public class OneBotHttpAdapterProxy implements InvocationHandler {
                 }
                 String apiBaseUrl = "http://" + sender.getOneBotAddress() + ":" + sender.getOneBotHttpPort();
 
-                log.debug("OneBotApi <- : {} {}", api.url(), StringUtil.getOmitString(params.toJSONString(), sender.getDebugLogMaxLength()));
+                log.debug("OneBotApi <- {}：{}", api.url(), StringUtil.getOmitString(params.toJSONString(), sender.getDebugLogMaxLength()));
                 String url = apiBaseUrl + api.url();
                 JSONObject result = http.postJson(url, headers, params);
-                log.debug("OneBotApi -> : {} {}", api.url(), result.toJSONString());
+                log.debug("OneBotApi -> {}：{}", api.url(), result.toJSONString());
 
                 if (result.getInteger("retcode") != 0) {
                     throw new OneBotApiException(api.url(), params, result.getInteger("retcode"), result.getString("message"));

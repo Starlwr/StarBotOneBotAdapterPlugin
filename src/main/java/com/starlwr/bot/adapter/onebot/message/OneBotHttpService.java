@@ -68,20 +68,20 @@ public class OneBotHttpService {
             OneBotSender sender = senders.get(senderName);
 
             log.info("开始检测 {} 的 OneBot HTTP 服务可用性", senderName);
-            log.info("{} 的 OneBot HTTP 连接地址: http://{}:{}", senderName, sender.getOneBotAddress(), sender.getOneBotHttpPort());
+            log.info("{} 的 OneBot HTTP 连接地址：http://{}:{}", senderName, sender.getOneBotAddress(), sender.getOneBotHttpPort());
             try {
                 JSONObject versionInfo = http.getVersionInfo(sender, new JSONObject());
-                log.info("{} 的 OneBot HTTP 连接正常, 版本 v{}", senderName, versionInfo.getString("app_version"));
+                log.info("{} 的 OneBot HTTP 连接正常，版本 v{}", senderName, versionInfo.getString("app_version"));
                 JSONObject loginInfo = http.getLoginInfo(sender, new JSONObject());
-                log.info("{} 当前登录账号: {}({})", senderName, loginInfo.getString("nickname"), loginInfo.getString("user_id"));
+                log.info("{} 当前登录账号：{}（{}）", senderName, loginInfo.getString("nickname"), loginInfo.getString("user_id"));
 
                 if (properties.getDetect().isEnableDetect()) {
                     startDetect(sender);
                 }
             } catch (HttpClientErrorException.Forbidden e) {
-                log.error("{} 的 OneBot HTTP Token 配置不正确, 将无法推送消息, 请检查 Token 配置", senderName, e);
+                log.error("{} 的 OneBot HTTP Token 配置不正确，将无法推送消息，请检查 Token 配置", senderName, e);
             } catch (Exception e) {
-                log.error("{} 的 OneBot HTTP 服务不可用, 请检查配置和服务状态", senderName, e);
+                log.error("{} 的 OneBot HTTP 服务不可用，请检查配置和服务状态", senderName, e);
             }
         }
     }
@@ -125,10 +125,10 @@ public class OneBotHttpService {
 
             return new JSONObject().fluentPut("code", ResultCode.SUCCESS.getCode()).fluentPut("message", ResultCode.SUCCESS.getMsg()).fluentPut("id", result.getString("message_id"));
         } catch (OneBotApiException e) {
-            return new JSONObject().fluentPut("code", ResultCode.API_ERROR.getCode()).fluentPut("message", ResultCode.API_ERROR.getMsg() + ": " + e.getMsg()).fluentPut("id", null);
+            return new JSONObject().fluentPut("code", ResultCode.API_ERROR.getCode()).fluentPut("message", ResultCode.API_ERROR.getMsg() + "：" + e.getMsg()).fluentPut("id", null);
         } catch (Exception e) {
             log.error("OneBot HTTP 发送消息异常", e);
-            return new JSONObject().fluentPut("code", ResultCode.UNKNOWN.getCode()).fluentPut("message", "OneBot HTTP 发送消息异常, 请检查插件日志错误信息").fluentPut("id", null);
+            return new JSONObject().fluentPut("code", ResultCode.UNKNOWN.getCode()).fluentPut("message", "OneBot HTTP 发送消息异常，请检查插件日志错误信息").fluentPut("id", null);
         }
     }
 
@@ -147,14 +147,14 @@ public class OneBotHttpService {
             try {
                 JSONObject status = http.getStatus(sender, new JSONObject());
                 if (BooleanUtils.isNotTrue(status.getBoolean("good"))) {
-                    alarm = sender.getName() + " 的 OneBot 服务状态异常, 请检查服务状态";
+                    alarm = sender.getName() + " 的 OneBot 服务状态异常，请检查服务状态";
                 }
 
                 if (BooleanUtils.isNotTrue(status.getBoolean("online"))) {
-                    alarm = sender.getName() + " 的 OneBot 服务登录状态异常, 请检查账号是否已掉线";
+                    alarm = sender.getName() + " 的 OneBot 服务登录状态异常，请检查账号是否已掉线";
                 }
             } catch (Exception e) {
-                alarm = sender.getName() + " 的 OneBot HTTP 服务不可用, 请检查服务状态";
+                alarm = sender.getName() + " 的 OneBot HTTP 服务不可用，请检查服务状态";
             }
 
             if (StringUtils.isBlank(alarm)) {

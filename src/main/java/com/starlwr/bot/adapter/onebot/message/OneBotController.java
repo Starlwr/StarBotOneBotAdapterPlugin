@@ -73,13 +73,13 @@ public class OneBotController {
 
         for (OneBotSender sender : properties.getSenders()) {
             if (StringUtils.isBlank(sender.getOneBotHttpToken())) {
-                log.error("推送平台 {} 未配置 OneBot HTTP Token, 请完善配置", sender.getName());
+                log.error("推送平台 {} 未配置 OneBot HTTP Token，请完善配置", sender.getName());
                 continue;
             }
 
             String token = resolveToken(sender);
             if (token == null) {
-                log.error("推送平台 {} 未配置推送接口 Token, 已跳过注册, 请完善配置", sender.getName());
+                log.error("推送平台 {} 未配置推送接口 Token，已跳过注册，请完善配置", sender.getName());
                 continue;
             }
 
@@ -113,7 +113,7 @@ public class OneBotController {
 
         Optional<Sender> sender = senderService.getSender(message.getPlatform());
         if (sender.isEmpty()) {
-            log.warn("未知的推送平台 {}: ([{}] {}) -> {}", message.getPlatform(), message.getType().getStr(), message.getNum(), message.getContent());
+            log.warn("未知的推送平台 {}：（[{}] {}） -> {}", message.getPlatform(), message.getType().getStr(), message.getNum(), message.getContent());
 
             return new JSONObject()
                     .fluentPut("code", ResultCode.UNKNOWN_PLATFORM.getCode())
@@ -122,7 +122,7 @@ public class OneBotController {
         }
 
         if (!verifyToken(sender.get().getToken(), extractBearerToken(request))) {
-            log.warn("推送平台 {} 拒绝了来自 {} 的未授权请求: ([{}] {}) -> {}", message.getPlatform(), request.getRemoteAddr(), message.getType().getStr(), message.getNum(), message.getContent());
+            log.warn("推送平台 {} 拒绝了来自 {} 的未授权请求：（[{}] {}） -> {}", message.getPlatform(), request.getRemoteAddr(), message.getType().getStr(), message.getNum(), message.getContent());
 
             return new JSONObject()
                     .fluentPut("code", ResultCode.UNAUTHORIZED.getCode())
@@ -157,7 +157,7 @@ public class OneBotController {
     private void warnIfWeakToken(String senderName, String token) {
         Strength strength = ZXCVBN.measure(token);
         if (strength.getScore() < 3) {
-            log.warn("推送平台 {} 配置的推送接口 Token 强度过低, 若当前部署在公网环境中, 建议修改", senderName);
+            log.warn("推送平台 {} 配置的推送接口 Token 强度过低，若当前部署在公网环境中，建议修改", senderName);
         }
     }
 

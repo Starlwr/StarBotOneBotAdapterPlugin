@@ -131,7 +131,7 @@ public class OneBotCommandAdapter {
                             replyToBot = author != null && Objects.equals(botId, author.getString("user_id"));
                         } catch (Exception e) {
                             if (Strings.CS.contains(e.getMessage(), "消息不存在或已被撤回")) {
-                                log.warn("查询 {} 回复的源消息 {} 失败, 源消息不存在或已被撤回", sender.getName(), id);
+                                log.warn("查询 {} 回复的源消息 {} 失败，源消息不存在或已被撤回", sender.getName(), id);
                             } else {
                                 log.error("查询 {} 回复的源消息 {} 异常", sender.getName(), id, e);
                             }

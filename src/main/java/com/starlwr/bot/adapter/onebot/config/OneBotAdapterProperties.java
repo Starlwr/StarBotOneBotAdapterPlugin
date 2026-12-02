@@ -73,12 +73,12 @@ public class OneBotAdapterProperties {
         private boolean enableDetect = false;
 
         /**
-         * 服务可用性检测周期，单位: 秒
+         * 服务可用性检测周期，单位：秒
          */
         private int detectInterval = 300;
 
         /**
-         * 告警邮件发送最短间隔时间，用于防止短时间内发送大量告警邮件，单位: 秒
+         * 告警邮件发送最短间隔时间，用于防止短时间内发送大量告警邮件，单位：秒
          */
         private int alarmMailInterval = 3600;
     }

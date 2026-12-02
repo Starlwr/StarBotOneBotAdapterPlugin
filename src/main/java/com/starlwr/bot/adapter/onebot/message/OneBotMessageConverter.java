@@ -10,14 +10,14 @@ import org.springframework.stereotype.Component;
 /**
  * OneBot 消息转换器
  * <ul>
- *     <li>{next}: 消息分条，已由 StarBot 内部处理，无需手动处理</li>
- *     <li>{face=1}: 表情</li>
- *     <li>{at=all}: @全体成员</li>
- *     <li>{at=123456}: @指定成员</li>
- *     <li>{reply=...}: 引用消息</li>
- *     <li>{image_url=https://example.com/image.jpg}: 网络图片</li>
- *     <li>{image_path=/opt/image.jpg}: 本地图片</li>
- *     <li>{image_base64=...}: Base64 图片</li>
+ *     <li>{next}：消息分条，已由 StarBot 内部处理，无需手动处理</li>
+ *     <li>{face=1}：表情</li>
+ *     <li>{at=all}：@全体成员</li>
+ *     <li>{at=123456}：@指定成员</li>
+ *     <li>{reply=...}：引用消息</li>
+ *     <li>{image_url=https://example.com/image.jpg}：网络图片</li>
+ *     <li>{image_path=/opt/image.jpg}：本地图片</li>
+ *     <li>{image_base64=...}：Base64 图片</li>
  * </ul>
  */
 @Slf4j
@@ -55,7 +55,7 @@ public class OneBotMessageConverter {
                             int faceId = Integer.parseInt(placeholder.substring(6, placeholder.length() - 1));
                             elements.add(createFaceElement(faceId));
                         } catch (NumberFormatException e) {
-                            log.error("表情 ID 格式错误: {}", placeholder, e);
+                            log.error("表情 ID 格式错误：{}", placeholder, e);
                             elements.add(createTextElement(placeholder));
                         }
                     } else if (placeholder.startsWith("{at=")) {

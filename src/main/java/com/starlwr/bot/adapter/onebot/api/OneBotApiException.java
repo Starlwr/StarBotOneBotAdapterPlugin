@@ -26,6 +26,6 @@ public class OneBotApiException extends RuntimeException {
 
     @Override
     public String getMessage() {
-        return "OneBot API 请求异常, 接口: " + api + ", 请求参数: " + params.toJSONString() + ", 错误码: " + code + ", 信息: " + msg;
+        return "OneBot API 请求异常，接口：" + api + "，请求参数：" + params.toJSONString() + "，错误码：" + code + "，信息：" + msg;
     }
 }

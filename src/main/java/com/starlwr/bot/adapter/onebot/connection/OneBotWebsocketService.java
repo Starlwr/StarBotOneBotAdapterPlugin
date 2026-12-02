@@ -61,7 +61,7 @@ public class OneBotWebsocketService {
             }
 
             if (StringUtils.isBlank(sender.getOneBotWebsocketToken())) {
-                log.error("推送平台 {} 未配置 OneBot Websocket Token, 请完善配置", sender.getName());
+                log.error("推送平台 {} 未配置 OneBot Websocket Token，请完善配置", sender.getName());
                 continue;
             }
 
@@ -89,7 +89,7 @@ public class OneBotWebsocketService {
             int retryInterval = 1;
             while (running) {
                 log.info("准备连接 {} 的 OneBot Websocket 服务", sender.getName());
-                log.info("{} 的 OneBot Websocket 连接地址: ws://{}:{}/", sender.getName(), sender.getOneBotAddress(), sender.getOneBotWebsocketPort());
+                log.info("{} 的 OneBot Websocket 连接地址：ws://{}:{}/", sender.getName(), sender.getOneBotAddress(), sender.getOneBotWebsocketPort());
 
                 CompletableFuture<WebSocketSession> sessionFuture = null;
                 try {
@@ -115,10 +115,10 @@ public class OneBotWebsocketService {
                     retryInterval = Math.min(retryInterval * 2, 60);
 
                     if (e instanceof TimeoutException) {
-                        log.warn("连接 {} 的 OneBot Websocket 服务超时, 将在 {} 秒后进行第 {} 次重试", sender.getName(), retryInterval, retryCount);
+                        log.warn("连接 {} 的 OneBot Websocket 服务超时，将在 {} 秒后进行第 {} 次重试", sender.getName(), retryInterval, retryCount);
                         sessionFuture.cancel(true);
                     } else {
-                        log.error("{} 的 OneBot Websocket 服务不可用, 请检查配置和服务状态, 将在 {} 秒后进行第 {} 次重试", sender.getName(), retryInterval, retryCount, e);
+                        log.error("{} 的 OneBot Websocket 服务不可用，请检查配置和服务状态，将在 {} 秒后进行第 {} 次重试", sender.getName(), retryInterval, retryCount, e);
                     }
 
                     try {
@@ -216,7 +216,7 @@ public class OneBotWebsocketService {
                         if (tokenVerify == null) {
                             if ("1403".equals(received.getString("retcode"))) {
                                 tokenVerify = false;
-                                log.error("{} 的 OneBot Websocket Token 配置不正确, 将无法处理消息, 请检查 Token 配置", sender.getName());
+                                log.error("{} 的 OneBot Websocket Token 配置不正确，将无法处理消息，请检查 Token 配置", sender.getName());
                             }
                             if ("meta_event".equals(received.getString("post_type")) && "lifecycle".equals(received.getString("meta_event_type")) && "connect".equals(received.getString("sub_type"))) {
                                 tokenVerify = true;
@@ -243,7 +243,7 @@ public class OneBotWebsocketService {
         @Override
         public void handleTransportError(@NonNull WebSocketSession session, @NonNull Throwable exception) {
             executor.submit(() -> {
-                log.warn("与 {} 的 Websocket 连接异常, 将在 1 秒后重新连接", sender.getName(), exception);
+                log.warn("与 {} 的 Websocket 连接异常，将在 1 秒后重新连接", sender.getName(), exception);
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -270,7 +270,7 @@ public class OneBotWebsocketService {
             }
 
             executor.submit(() -> {
-                log.warn("与 {} 的 Websocket 连接断开 ({}: {}), 将在 1 秒后重新连接", sender.getName(), closeStatus.getCode(), closeStatus.getReason());
+                log.warn("与 {} 的 Websocket 连接断开（{}：{}），将在 1 秒后重新连接", sender.getName(), closeStatus.getCode(), closeStatus.getReason());
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
